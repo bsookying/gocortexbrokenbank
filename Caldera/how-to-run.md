@@ -523,10 +523,13 @@ The presenter narrates: *"The sysadmin received an urgent message from IT Securi
 http://<CALDERA_IP>:8080
 ```
 
-**Switch to the Broken Bank server** — sysadmin SSHs in:
+**Switch to the Broken Bank server** — sysadmin SSHs in and elevates to root:
 ```bash
-ssh user@<BROKEN_BANK_IP>
+ssh lab-user@<BROKEN_BANK_IP>
+sudo su
 ```
+
+> Running as root ensures the Hermes agent has full privileges and the operation doesn't hit permission issues mid-demo. A sysadmin applying a critical security patch would naturally run it as root.
 
 **One command. That's the attack.**
 ```bash
