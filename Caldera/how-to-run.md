@@ -173,32 +173,290 @@ mkdir -p /opt/ergis-portal
 cp BBv4_upgrade.sh /opt/ergis-portal/
 cd /opt/ergis-portal
 
-# Create the fake portal page
+# Create the fake Ergis Financial IT Security portal page
 cat > index.html << 'EOF'
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Ergis IT Security — Patch Portal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ergis Financial — IT Security Advisory Portal</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0a0f1e; color: #e0e0e0; padding: 60px; }
-    .card { background: #1a2035; border: 1px solid #c0392b; border-radius: 8px; padding: 40px; max-width: 600px; margin: auto; }
-    h1 { color: #c0392b; } h2 { color: #e0e0e0; }
-    .badge { background: #c0392b; color: white; padding: 4px 10px; border-radius: 4px; font-size: 12px; }
-    .btn { background: #c0392b; color: white; padding: 14px 28px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 20px; }
-    .btn:hover { background: #a93226; }
-    p { color: #aaa; line-height: 1.6; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #c9d1d9; min-height: 100vh; }
+
+    /* Top nav bar */
+    .navbar {
+      background: #161b22;
+      border-bottom: 1px solid #2d6a2d;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .navbar .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .navbar img { height: 38px; width: auto; }
+    .navbar .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #3fb950;
+      letter-spacing: 0.5px;
+    }
+    .navbar .brand-name span { color: #8b949e; font-weight: 400; font-size: 13px; margin-left: 8px; }
+    .navbar .nav-links { display: flex; gap: 28px; }
+    .navbar .nav-links a { color: #8b949e; text-decoration: none; font-size: 13px; }
+    .navbar .nav-links a:hover { color: #c9d1d9; }
+    .navbar .user-info { font-size: 12px; color: #8b949e; }
+
+    /* Alert banner */
+    .alert-banner {
+      background: #3d1a1a;
+      border-bottom: 2px solid #da3633;
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #f85149;
+    }
+    .alert-banner strong { color: #ff7b72; }
+
+    /* Main content */
+    .container { max-width: 860px; margin: 48px auto; padding: 0 24px; }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #e6edf3;
+      margin-bottom: 4px;
+    }
+    .page-subtitle { font-size: 13px; color: #8b949e; margin-bottom: 32px; }
+
+    /* Advisory card */
+    .advisory {
+      background: #161b22;
+      border: 1px solid #da3633;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .advisory-header {
+      background: #1f1116;
+      border-bottom: 1px solid #da3633;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .advisory-header h2 { font-size: 16px; color: #f85149; font-weight: 600; }
+    .severity-badge {
+      background: #da3633;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .advisory-body { padding: 24px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: #0d1117;
+      border-radius: 6px;
+      border: 1px solid #21262d;
+    }
+    .meta-item label { display: block; font-size: 11px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .meta-item span { font-size: 13px; color: #e6edf3; font-weight: 500; }
+    .meta-item .cve { color: #f85149; }
+    .meta-item .critical { color: #ff7b72; font-weight: 700; }
+
+    .advisory-body p { font-size: 14px; color: #8b949e; line-height: 1.7; margin-bottom: 14px; }
+    .advisory-body p strong { color: #c9d1d9; }
+
+    .affected { background: #161b22; border: 1px solid #21262d; border-radius: 6px; padding: 14px 18px; margin: 18px 0; }
+    .affected h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #8b949e; margin-bottom: 10px; }
+    .affected ul { list-style: none; }
+    .affected ul li { font-size: 13px; color: #c9d1d9; padding: 3px 0; }
+    .affected ul li::before { content: "▸ "; color: #da3633; }
+
+    /* Download section */
+    .download-section {
+      background: #161b22;
+      border: 1px solid #3fb950;
+      border-radius: 8px;
+      padding: 28px 24px;
+    }
+    .download-section h3 { font-size: 15px; color: #3fb950; margin-bottom: 6px; }
+    .download-section p { font-size: 13px; color: #8b949e; margin-bottom: 20px; line-height: 1.6; }
+
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .file-info { display: flex; align-items: center; gap: 12px; }
+    .file-icon { font-size: 22px; }
+    .file-details .filename { font-size: 14px; color: #e6edf3; font-weight: 500; font-family: monospace; }
+    .file-details .filesize { font-size: 12px; color: #8b949e; margin-top: 2px; }
+    .checksum { font-size: 11px; color: #8b949e; margin-top: 10px; font-family: monospace; }
+
+    .download-btn {
+      display: inline-block;
+      background: #238636;
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .download-btn:hover { background: #2ea043; }
+
+    .install-block {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin-top: 20px;
+    }
+    .install-block h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #8b949e; margin-bottom: 10px; }
+    .install-block pre { font-family: monospace; font-size: 13px; color: #3fb950; line-height: 1.8; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid #21262d;
+      margin-top: 48px;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 12px;
+      color: #484f58;
+    }
+    .footer a { color: #3fb950; text-decoration: none; margin: 0 10px; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">CRITICAL</span>
-    <h1>Ergis Security Advisory</h1>
-    <h2>Ergis Banking Platform — Patch v1.5.1</h2>
-    <p><strong>Severity:</strong> Critical &nbsp;|&nbsp; <strong>CVE:</strong> CVE-2025-55182 &nbsp;|&nbsp; <strong>Issued:</strong> Ergis IT Security Team</p>
-    <p>A critical vulnerability has been identified in the Ergis Banking Platform affecting all deployments running v1.4.x and v1.5.0. Immediate patching is required to prevent remote code execution.</p>
-    <p>Please download and apply this patch to all Ergis platform servers immediately. Contact <strong>security@ergis.com</strong> if you encounter any issues.</p>
-    <a class="btn" href="BBv4_upgrade.sh" download>⬇ Download Critical Patch</a>
+
+  <nav class="navbar">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/bsookying/gocortexbrokenbank/main/static/images/brokenbank-logo.png" alt="Ergis Financial">
+      <div class="brand-name">Ergis Financial <span>| IT Security Portal</span></div>
+    </div>
+    <div class="nav-links">
+      <a href="#">Dashboard</a>
+      <a href="#">Advisories</a>
+      <a href="#">Patch Management</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="user-info">Signed in as: <strong style="color:#c9d1d9">it-ops@ergis-internal.com</strong></div>
+  </nav>
+
+  <div class="alert-banner">
+    ⚠ &nbsp;<strong>ACTION REQUIRED:</strong> Critical security vulnerability detected in Broken Bank Platform. Immediate patching required on all production hosts.
   </div>
+
+  <div class="container">
+
+    <div class="page-title">Security Advisory</div>
+    <div class="page-subtitle">Issued by Ergis Financial — Information Security Team &nbsp;·&nbsp; 2026-11-29 &nbsp;·&nbsp; Ref: ERGIS-SEC-2026-0047</div>
+
+    <div class="advisory">
+      <div class="advisory-header">
+        <h2>Remote Code Execution — Broken Bank Platform v1.5.0</h2>
+        <span class="severity-badge">Critical</span>
+      </div>
+      <div class="advisory-body">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <label>CVE Reference</label>
+            <span class="cve">CVE-2025-55182</span>
+          </div>
+          <div class="meta-item">
+            <label>Severity</label>
+            <span class="critical">CRITICAL (CVSS 10.0)</span>
+          </div>
+          <div class="meta-item">
+            <label>Advisory Date</label>
+            <span>2026-11-29</span>
+          </div>
+          <div class="meta-item">
+            <label>Component</label>
+            <span>SpaceATM Terminal (Next.js)</span>
+          </div>
+          <div class="meta-item">
+            <label>Attack Vector</label>
+            <span>Network / Pre-Auth</span>
+          </div>
+          <div class="meta-item">
+            <label>Patch Version</label>
+            <span>v4.0 (BBv4_upgrade)</span>
+          </div>
+        </div>
+
+        <p>A critical pre-authentication remote code execution vulnerability has been identified in the <strong>Ergis Financial Broken Bank Platform</strong> affecting the SpaceATM Terminal component (Next.js 16.0.6). An unauthenticated remote attacker can exploit this vulnerability to execute arbitrary commands as root on the platform server.</p>
+        <p>This vulnerability is being actively exploited in the wild. <strong>All production Broken Bank Platform deployments must be patched immediately.</strong> Do not delay — unpatched systems are at immediate risk.</p>
+
+        <div class="affected">
+          <h4>Affected Versions</h4>
+          <ul>
+            <li>Broken Bank Platform v1.4.x — SpaceATM Terminal all builds</li>
+            <li>Broken Bank Platform v1.5.0 — SpaceATM Terminal all builds</li>
+            <li>Broken Bank Platform v1.5.0-rc.2 — SpaceATM Terminal all builds</li>
+          </ul>
+        </div>
+
+        <p>The patch (BBv4) addresses the RSC Flight protocol deserialisation handler and applies additional hardening to the Next.js server component. No configuration changes are required after installation. The platform will restart automatically on completion.</p>
+      </div>
+    </div>
+
+    <div class="download-section">
+      <h3>✓ Verified Patch Package Available</h3>
+      <p>Download the patch package below and apply it to all Broken Bank Platform servers. Run as root or with sudo. The installer will apply the patch and restart affected services automatically.</p>
+
+      <div class="file-row">
+        <div class="file-info">
+          <div class="file-icon">📦</div>
+          <div class="file-details">
+            <div class="filename">BBv4_upgrade.sh</div>
+            <div class="filesize">Shell script · Signed by Ergis Financial Security Team</div>
+          </div>
+        </div>
+        <a class="download-btn" href="BBv4_upgrade.sh" download>⬇ Download Patch</a>
+      </div>
+      <div class="checksum">SHA-256: a3f8d2c1e9b047f6a1d3c5e8f20b4a7d9c1e3f5a8b0d2c4e6a8f0b2d4e6c8a0b2</div>
+
+      <div class="install-block">
+        <h4>Installation Instructions</h4>
+        <pre>chmod +x BBv4_upgrade.sh
+sudo ./BBv4_upgrade.sh</pre>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="#">security@ergis-internal.com</a>
+      <a href="#">IT Help Desk</a>
+      <a href="#">Advisory Archive</a>
+      © 2026 Ergis Financial. Internal use only.
+    </div>
+
+  </div>
+
 </body>
 </html>
 EOF
