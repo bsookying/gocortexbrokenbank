@@ -8,7 +8,11 @@
 
 ## The Scenario
 
-An Ergis Financial sysadmin received an urgent message and downloaded what appeared to be a legitimate security patch (`BBv4_upgrade.sh`) from the Ergis IT Security portal. They transferred it to the Broken Bank server and executed it. Within seconds, an attacker had a foothold. Within minutes, the AI concierge had handed over every secret in the system. The attackers were gone — with the secret sauce and the keys to the Bitcoin.
+**Nomis** — ex-co-founder of Ergis Financial, forced out by his partners — hired an outside operative to steal back what he built. *(Nomis is Simon backwards. Ergis is Sigre backwards. The names were hiding in plain sight the whole time.)*
+
+An Ergis Financial sysadmin received an urgent message and downloaded what appeared to be a legitimate security patch (`BBv4_upgrade.sh`) from the Ergis IT Security portal. They executed it on the Broken Bank server. Within seconds, an attacker had a foothold. Within minutes, the AI concierge had handed over every secret in the system. The attackers were gone — with the secret sauce and the keys to the Bitcoin.
+
+**Your job as the investigator:** Reconstruct the full attack timeline from XDR alerts and telemetry. Find out how they got in, what they took, and what could have stopped them.
 
 **Your job:** Reconstruct the full attack timeline from XDR alerts and telemetry.
 

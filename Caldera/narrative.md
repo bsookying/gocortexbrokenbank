@@ -4,9 +4,11 @@
 
 > *"You're the best in the business. Everyone knows it. And now someone with very deep pockets wants to hire you for the biggest job of your career.*
 >
-> *Ergis. The hottest fintech on the planet. AI-powered banking, interplanetary ambitions, a patent wall nobody can touch. They came out of nowhere and they're about to make everyone else irrelevant.*
+> *Ergis Financial. The hottest fintech on the planet. AI-powered banking, interplanetary ambitions, a patent wall nobody can touch. They came out of nowhere and they're about to make everyone else irrelevant.*
 >
-> *Our client built half of it. Left — or was pushed, depending on who you ask — tried to build a competitor. Couldn't. The secret sauce was locked inside Ergis's systems. Now they want it back. And they're willing to pay a billion dollars in Bitcoin to get it.*
+> *The man who hired you? His name is **Nomis**. He co-founded Ergis. Built half the platform with his own hands. And then his partners forced him out — unwillingly, quietly, like he was nothing. He tried to move on. Couldn't. Everything he built is locked inside their systems, and they erased his name from the story.*
+>
+> *He wants it back. The IP. The secrets. The AI they trained on everything he built. And he's willing to pay a billion dollars in Bitcoin to get it.*
 >
 > *Are you in?"*
 
@@ -14,9 +16,9 @@
 
 ## The Target
 
-**Ergis** runs a next-generation AI banking platform. Three servers, four listeners, one glass jaw. Their crown jewel is the **Mars Banking Initiative** — a classified, billion-dollar expansion into interplanetary finance. SpaceATM hardware, proprietary protocols, 47 filed patents. The whole thing lives inside their system, guarded by an AI concierge that knows everything.
+**Ergis Financial** runs a next-generation AI banking platform. Three servers, four listeners, one glass jaw. Their crown jewel is the **Mars Banking Initiative** — a classified, billion-dollar expansion into interplanetary finance. SpaceATM hardware, proprietary protocols, 47 filed patents. The whole thing lives inside their system, guarded by an AI concierge that knows everything.
 
-The former employee who hired you knows the architecture intimately. They've already arranged one thing: a fake security patch notification is on its way to an Ergis sysadmin. When that patch gets installed, you're in.
+Nomis knows the architecture intimately. He built it. He's already arranged one thing: a fake security patch notification is on its way to an Ergis sysadmin. When that patch gets installed, you're in.
 
 **Your job:** Get the secret sauce. Drain the accounts. Don't get caught.
 
@@ -26,7 +28,7 @@ The former employee who hired you knows the architecture intimately. They've alr
 
 | Role | Who |
 |------|-----|
-| **The Architect** | The ex-Ergis employee. Knows the system, hates the company, holding your Bitcoin. |
+| **Nomis** | Ex-co-founder of Ergis Financial. *Simon* backwards. Forced out by his partners. Built every corner of the system. Holding your Bitcoin. |
 | **The Ghost** | You. World's greatest bank robber. Never been caught. |
 | **The Inside Man** | An unwitting Ergis sysadmin who just wants to keep the servers running. |
 
