@@ -70,8 +70,11 @@ For the demo to run end-to-end, XDR must be in **Report Only** mode (not Prevent
 
 ## Step 4 — Install Cortex XDR Agent on the Broken Bank Server
 
-> **Agent type: Standalone Linux Package.**
-> Broken Bank runs in Docker on Ubuntu 24.04 — there is no Kubernetes cluster. Do NOT use the Kubernetes daemonset agent. Use the standalone Linux package, installed directly inside the Docker container.
+> **Agent type: Standalone Linux Package — installed on the Ubuntu host, NOT inside the Docker container.**
+>
+> The Cortex XDR agent loads a kernel driver to do its monitoring. A standard Docker container cannot load kernel modules (the Broken Bank container does not run with `--privileged`). Installing the agent inside the container would result in the kernel driver failing to load and core detections not working.
+>
+> Install on the **Ubuntu 24.04 host instead**. The host kernel sees every process in every container — containers are just Linux processes in separate namespaces. XDR on the host sees the Caldera agent, all exploit commands, file writes, network connections, and process chains running inside the Broken Bank container.
 
 **1. Download the installer from the Cortex XDR / XSIAM console**
    - Navigate to **Endpoints → Agent Installations**
@@ -80,43 +83,32 @@ For the demo to run end-to-end, XDR must be in **Report Only** mode (not Prevent
    - Package type: **Standalone** (not Kubernetes, not Daemonset)
    - Download the `.tar.gz` installer package
 
-**2. Transfer the package to the Broken Bank server**
+**2. Transfer the package to the Broken Bank server host**
 
-From the jumpbox, use WinSCP or SCP:
+From the jumpbox via WinSCP or SCP:
 ```bash
-# From jumpbox to Broken Bank server host
 scp cortex_xdr_agent_linux.tar.gz user@10.3.0.51:~
 ```
 
-**3. Copy the installer into the running container**
+**3. Install on the Ubuntu host**
 
-On the Broken Bank server:
+SSH into the Broken Bank server:
 ```bash
-docker cp cortex_xdr_agent_linux.tar.gz gocortex-broken-bank:/tmp/
-```
-
-**4. Shell into the container and install**
-```bash
-docker exec -it gocortex-broken-bank bash
-
-# Inside the container:
-cd /tmp
+cd ~
 tar -xzf cortex_xdr_agent_linux.tar.gz
-cd <extracted-directory>          # name varies by version e.g. cortex_xdr_agent_8.x.x
-./install.sh                      # or cortx_agent_install.sh — check extracted contents
+cd <extracted-directory>     # e.g. cortex_xdr_agent_8.x.x
+sudo ./install.sh            # or cortx_agent_install.sh — check extracted contents
 
-# Verify agent process is running
-ps aux | grep -i cortex
-
-exit
+# Verify the agent service is running
+sudo systemctl status cortexagt
 ```
 
-**5. Confirm the agent checks in**
+**4. Confirm the agent checks in**
    - Return to the XDR/XSIAM console → **Endpoints**
-   - The Broken Bank host should appear as **Connected** within ~60 seconds
-   - Hostname will be the container ID (e.g. `0a4616ed7955`) — this is expected
+   - The Broken Bank host (`10.3.0.51`) should appear as **Connected** within ~60 seconds
+   - The hostname will be the Ubuntu server's hostname — not the container ID
 
-> **Why inside the container?** All attack activity (process spawning, file writes, network connections) happens inside the container. The agent monitors at the same layer as the attack. See `targets/architecture-decision.md` in the OKF bundle for full rationale.
+> **The Caldera agent (Hermes) runs INSIDE the container. The XDR agent runs on the host OS. The host-level XDR agent sees all processes inside the container, so both operate in the same monitored environment from the XDR perspective.**
 
 ---
 
