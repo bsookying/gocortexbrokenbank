@@ -567,40 +567,44 @@ Hermes is now running silently in the background as `/tmp/.bb_patch_daemon`.
 
 ## Step 9 — Launch the Bank Heist Operation
 
+> **⏳ PENDING — Presentation build required**
+>
+> This step requires screenshots from the live Caldera UI and agreed presenter talking points per act. To be completed during presentation build session.
+
 1. In Caldera, navigate to **Operations → New Operation**
 2. Name: `Bank Heist — [Date]`
 3. Adversary: **Bank Heist**
-4. Agent: **Hermes** (on 10.3.0.51)
+4. Agent: **Hermes** (host `<BROKEN_BANK_IP>`, group `hermes`)
 5. Launch the operation
-6. Walk through each act with the audience, pausing between acts to highlight what XDR is seeing
+6. Walk through each act with the audience, pausing between acts to show XDR
 
-> *To be completed — operation settings, recommended pacing per act, suggested presenter talking points per ability.*
+**Screenshots needed:**
+- [ ] New operation creation screen with Bank Heist adversary selected
+- [ ] Operation running view — ability queue
+- [ ] Each act completing — ability output visible
+- [ ] Recommended pacing and presenter talking points per ability
 
 ---
 
 ## Step 10 — XDR Detections Walkthrough
 
-> *To be completed with Cortex domain consultants.*
+> **⏳ PENDING — Cortex domain consultants required**
+>
+> This step requires a session with Cortex domain consultants to map XDR alerts to each kill chain act and capture screenshots. To be completed during presentation build session.
 
-For each act of the kill chain, the XDR console should be showing:
-- Process creation events and causality chains
-- Credential access alerts
-- Suspicious child process spawning (web server → shell)
-- File write events (webshell drops)
-- Network connection events (C2 comms, reverse shells)
-- The full attack path / causality graph building in real time
+**Screenshots needed:**
+- [ ] XDR causality graph — full attack chain from Hermes process
+- [ ] Timeline view — all events across the operation window
+- [ ] Each act: which alert fired, what the causality chain looks like
+- [ ] LLM injection → credential access alert (key demo moment)
+- [ ] React2Shell → root shell process spawn chain
+- [ ] Prevention mode replay — what XDR would have blocked
 
-Suggested presenter flow:
-1. Run an act in Caldera
-2. Switch to XDR console — show what fired
-3. Walk the causality chain for that act
-4. Repeat for next act
-
-> **Open questions for Cortex domain consultants:**
-> - Which specific detection rules cover each ability type in this scenario?
-> - What does the causality graph look like for the LLM injection → process spawn chain?
-> - Alert-only first then prevention replay, or split-screen simultaneous view?
-> - Which XDR response actions to demonstrate (isolate, terminate, remediate)?
+**Open questions for Cortex domain consultants:**
+- Which specific detection rules fire for each ability type?
+- Alert-only first then prevention replay, or split-screen simultaneous?
+- Which XDR response actions to demonstrate (isolate, terminate, remediate)?
+- What does the causality graph look like for the LLM injection chain?
 
 ---
 

@@ -137,35 +137,71 @@ An Ergis Financial sysadmin received an urgent message and downloaded what appea
 
 ### Act 6 — Persistence & Lateral Movement
 
-> *To be completed — WAR deploy via Tomcat Manager, SSH key harvest, git repo exfil, SSRF pivot*
+> **⏳ PENDING — Presentation build + screenshots required**
+
+**What happened:** WAR backdoor deployed to Tomcat Manager (`admin:admin`), SSH key harvest, Mars Banking Initiative git repo exfiltrated, SSRF pivot to internal network.
+
+**XDR should show:**
+- File write to Tomcat webapps directory (WAR deployment)
+- SSH key files accessed
+- `git` process spawned from agent
+- Outbound connections to internal hosts via SSRF
+
+> *Screenshots and exact alert names to be captured during presentation build session with Cortex domain consultants.*
 
 ---
 
 ### Act 7 — Impact
 
-> *To be completed — CSRF money transfer, log injection, DB file download, pickle model upload*
+> **⏳ PENDING — Presentation build + screenshots required**
+
+**What happened:** CSRF money transfer (`POST /transfer`), log injection to cover tracks, full SQLite database downloaded, malicious pickle model uploaded.
+
+**XDR should show:**
+- Unusual POST to `/transfer` from agent process
+- File read of SQLite database
+- File write of pickle payload to ML model endpoint
+- Modified log entries
+
+> *Screenshots and exact alert names to be captured during presentation build session with Cortex domain consultants.*
 
 ---
 
 ## Key XDR Views to Reference
 
-> *To be completed with Cortex domain consultants*
+> **⏳ PENDING — Cortex domain consultants + presentation build**
 
-- **Causality graph** — full attack chain from `bbv4_upgrade` process
-- **Timeline view** — all events 19:45–20:03 on BB1-Serv
-- **Network map** — connections from BB1-Serv to 10.2.0.47
-- **File activity** — sensitive files accessed during the operation
-- **Alert summary** — all alerts fired during the operation
+- [ ] **Causality graph** — full attack chain from `bbv4_upgrade` process
+- [ ] **Timeline view** — all events 19:45–20:08 on BB1-Serv
+- [ ] **Network map** — connections from BB1-Serv to 10.2.0.47
+- [ ] **File activity** — sensitive files accessed during the operation
+- [ ] **Alert summary** — all alerts fired, with severity and rule names
+- [ ] **Prevention replay** — what XDR would have blocked and when
+
+---
+
+## The Twist — Nomis as Hero
+
+> **⏳ SEPARATE PRESENTATION — to be developed**
+>
+> The investigation guide has a second act: after the detectives reconstruct the attack, a plot twist reveals that Nomis was not purely a villain.
+>
+> *Nomis is Simon backwards. Ergis is Sigre backwards. The man who built Ergis Financial was erased from the story — his name hidden in the company name itself.*
+>
+> The twist: what did the investigation actually uncover? Was Nomis exposing something Ergis was hiding? Was the "heist" actually a whistleblower act? Did the secrets the AI handed over reveal wrongdoing by Ergis leadership?
+>
+> **This becomes the moment the audience reconsiders everything they just watched — and the conversation shifts from "how do we stop attackers" to "what does XDR reveal about the full story?"**
+>
+> To be developed as a separate presentation module.
 
 ---
 
 ## The Answer
 
-> *The full reconstruction narrative — to be completed after XDR walkthrough with Cortex domain consultants.*
->
-> At the end of the investigation, the audience should be able to answer:
-> 1. How did the attacker get in?
-> 2. What was the first alert that could have stopped it?
-> 3. How long did the attacker have undetected access?
-> 4. What data was stolen?
-> 5. What would prevention mode have blocked?
+At the end of the investigation, the audience should be able to answer:
+1. How did the attacker get in? *(BBv4_upgrade.sh — fake patch via Ergis IT portal)*
+2. What was the first alert that could have stopped it? *(TBD with Cortex consultants)*
+3. How long did the attacker have undetected access? *(19:45–20:08 — 23 minutes)*
+4. What data was stolen? *(SSH keys, production DB creds, full customer database, Mars Banking IP, $99,999 CSRF transfer)*
+5. What would prevention mode have blocked? *(TBD with Cortex consultants)*
+6. **Who was Nomis, really?** *(That's the twist.)*
