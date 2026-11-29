@@ -70,36 +70,53 @@ For the demo to run end-to-end, XDR must be in **Report Only** mode (not Prevent
 
 ## Step 4 — Install Cortex XDR Agent on the Broken Bank Server
 
-1. **On the Cortex XDR / XSIAM console:**
+> **Agent type: Standalone Linux Package.**
+> Broken Bank runs in Docker on Ubuntu 24.04 — there is no Kubernetes cluster. Do NOT use the Kubernetes daemonset agent. Use the standalone Linux package, installed directly inside the Docker container.
+
+**1. Download the installer from the Cortex XDR / XSIAM console**
    - Navigate to **Endpoints → Agent Installations**
-   - Create a new **Linux Standalone Package** installer (select Kubernetes-compatible package type)
-   - Download the installer package
+   - Click **Install Agent**
+   - Select OS: **Linux**
+   - Package type: **Standalone** (not Kubernetes, not Daemonset)
+   - Download the `.tar.gz` installer package
 
-2. **Transfer the package to the jumpbox**
-   - Save the downloaded installer to the jumpbox
+**2. Transfer the package to the Broken Bank server**
 
-3. **Transfer from jumpbox to Broken Bank server via WinSCP**
-   - Open WinSCP on the jumpbox
-   - Connect to `10.3.0.51` with the appropriate credentials
-   - Transfer the installer package to the Broken Bank server
+From the jumpbox, use WinSCP or SCP:
+```bash
+# From jumpbox to Broken Bank server host
+scp cortex_xdr_agent_linux.tar.gz user@10.3.0.51:~
+```
 
-4. **On the Broken Bank server, install inside the container:**
-   ```bash
-   # Shell into the running container
-   docker exec -it gocortex-broken-bank bash
+**3. Copy the installer into the running container**
 
-   # Run the Cortex XDR agent installer
-   # (replace with actual installer filename)
-   chmod +x cortex-agent-installer.sh
-   ./cortex-agent-installer.sh
-   ```
+On the Broken Bank server:
+```bash
+docker cp cortex_xdr_agent_linux.tar.gz gocortex-broken-bank:/tmp/
+```
 
-5. **Verify the agent checks in:**
-   - Return to the XDR/XSIAM console
-   - Navigate to **Endpoints**
-   - Confirm the Broken Bank host appears with status **Connected**
+**4. Shell into the container and install**
+```bash
+docker exec -it gocortex-broken-bank bash
 
-> *To be completed — exact installer filename format, any flags required for container install, expected check-in time.*
+# Inside the container:
+cd /tmp
+tar -xzf cortex_xdr_agent_linux.tar.gz
+cd <extracted-directory>          # name varies by version e.g. cortex_xdr_agent_8.x.x
+./install.sh                      # or cortx_agent_install.sh — check extracted contents
+
+# Verify agent process is running
+ps aux | grep -i cortex
+
+exit
+```
+
+**5. Confirm the agent checks in**
+   - Return to the XDR/XSIAM console → **Endpoints**
+   - The Broken Bank host should appear as **Connected** within ~60 seconds
+   - Hostname will be the container ID (e.g. `0a4616ed7955`) — this is expected
+
+> **Why inside the container?** All attack activity (process spawning, file writes, network connections) happens inside the container. The agent monitors at the same layer as the attack. See `targets/architecture-decision.md` in the OKF bundle for full rationale.
 
 ---
 
