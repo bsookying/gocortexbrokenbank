@@ -6,557 +6,167 @@
   <title>Ergis Financial — Security Operations Portal</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green:  #00c896;
-      --green2: #007a5e;
-      --red:    #e63946;
-      --dark:   #0a0e17;
-      --dark2:  #111827;
-      --dark3:  #1c2436;
-      --border: #1f2d40;
-      --text:   #c8d6e5;
-      --muted:  #6b7f99;
+      --green: #00c896; --green2: #007a5e;
+      --red: #e63946; --dark: #0a0e17;
+      --dark2: #111827; --dark3: #1c2436;
+      --border: #1f2d40; --text: #c8d6e5; --muted: #6b7f99;
     }
     body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; }
 
-    /* ── Ticker ── */
-    .ticker-wrap {
-      background: var(--green2);
-      padding: 7px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 1px solid var(--green);
-    }
-    .ticker-label {
-      display: inline-block;
-      background: var(--green);
-      color: #000;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 2px 10px;
-      margin-right: 16px;
-      text-transform: uppercase;
-    }
-    .ticker-content {
-      display: inline-block;
-      animation: ticker 40s linear infinite;
-      font-size: 12px;
-      color: #d0fff4;
-    }
-    @keyframes ticker {
-      0%   { transform: translateX(100vw); }
-      100% { transform: translateX(-100%); }
-    }
+    /* Ticker */
+    .ticker-wrap { background: var(--green2); padding: 7px 0; overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--green); }
+    .ticker-label { display: inline-block; background: var(--green); color: #000; font-size: 11px; font-weight: 700; letter-spacing: 1px; padding: 2px 10px; margin-right: 16px; text-transform: uppercase; }
+    .ticker-content { display: inline-block; animation: ticker 50s linear infinite; font-size: 12px; color: #d0fff4; }
+    @keyframes ticker { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
 
-    /* ── Nav ── */
-    .nav {
-      background: var(--dark2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 48px;
-      height: 64px;
-    }
+    /* Nav */
+    .nav { background: var(--dark2); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; }
     .nav-brand { display: flex; align-items: center; gap: 14px; }
     .nav-brand img { height: 40px; }
-    .nav-brand-text { line-height: 1.2; }
-    .nav-brand-name {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: .5px;
-    }
-    .nav-brand-tag {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-    }
-    .nav-links { display: flex; gap: 32px; }
-    .nav-links a {
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: none;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--green); }
-    .nav-user {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .nav-avatar {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: var(--green2);
-      color: var(--green);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 13px;
-    }
+    .nav-brand-name { font-size: 17px; font-weight: 700; color: var(--green); }
+    .nav-brand-tag { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; }
+    .nav-user { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+    .nav-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--green2); color: var(--green); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
 
-    /* ── Critical banner ── */
-    .crit-banner {
-      background: linear-gradient(90deg, #2a0a0a, #1a0505);
-      border-bottom: 2px solid var(--red);
-      padding: 12px 48px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .crit-pulse {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--red);
-      animation: pulse 1.4s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: .4; transform: scale(1.3); }
-    }
+    /* Critical banner */
+    .crit-banner { background: linear-gradient(90deg, #2a0a0a, #1a0505); border-bottom: 2px solid var(--red); padding: 12px 48px; display: flex; align-items: center; gap: 14px; }
+    .crit-pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulse 1.4s ease-in-out infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(1.3); } }
     .crit-banner strong { color: #ff6b6b; font-size: 13px; }
     .crit-banner span { color: #cc4444; font-size: 13px; }
 
-    /* ── Layout ── */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 320px;
-      gap: 28px;
-      max-width: 1180px;
-      margin: 36px auto;
-      padding: 0 24px;
-    }
+    /* Main */
+    .main { max-width: 720px; margin: 60px auto; padding: 0 24px; }
 
-    /* ── Advisory card ── */
-    .advisory {
-      background: var(--dark2);
-      border: 1px solid var(--red);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .advisory-head {
-      background: linear-gradient(90deg, #1a0808, #110505);
-      border-bottom: 1px solid var(--red);
-      padding: 20px 28px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .advisory-head h1 { font-size: 17px; color: #ff8080; font-weight: 600; line-height: 1.4; }
-    .advisory-head .ref { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
-    .crit-badge {
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      padding: 4px 12px;
-      border-radius: 20px;
-      text-transform: uppercase;
-      flex-shrink: 0;
-      animation: pulse 1.4s ease-in-out infinite;
-    }
+    .card { background: var(--dark2); border: 1px solid var(--red); border-radius: 12px; overflow: hidden; }
 
-    .advisory-body { padding: 28px; }
+    .card-head { background: linear-gradient(90deg, #1a0808, #110505); border-bottom: 1px solid var(--red); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .card-head h1 { font-size: 18px; color: #ff8080; font-weight: 600; line-height: 1.4; }
+    .card-head .ref { font-size: 11px; color: var(--muted); margin-top: 5px; font-family: 'JetBrains Mono', monospace; }
+    .crit-badge { background: var(--red); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 1px; padding: 5px 14px; border-radius: 20px; text-transform: uppercase; flex-shrink: 0; animation: pulse 1.4s ease-in-out infinite; }
 
-    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
-    .meta-item {
-      background: var(--dark);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px 14px;
-    }
-    .meta-item label { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 5px; }
-    .meta-item span { font-size: 13px; font-weight: 600; color: var(--text); font-family: 'JetBrains Mono', monospace; }
-    .meta-item .cve { color: var(--red); }
-    .meta-item .cvss { color: #ff8080; }
+    .card-body { padding: 32px; }
 
-    .advisory-body p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
-    .advisory-body p strong { color: var(--text); }
-    .advisory-body p em { color: var(--green); font-style: normal; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+    .meta-item { background: var(--dark); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+    .meta-item label { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 4px; }
+    .meta-item span { font-size: 13px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+    .cve { color: var(--red); }
+    .cvss { color: #ff8080; }
 
-    .affected {
-      background: var(--dark);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
-      border-radius: 6px;
-      padding: 16px 18px;
-      margin: 20px 0;
-    }
-    .affected h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 10px; }
-    .affected ul { list-style: none; }
-    .affected ul li { font-size: 13px; color: var(--text); padding: 4px 0; font-family: 'JetBrains Mono', monospace; }
-    .affected ul li::before { content: "⬡ "; color: var(--red); }
+    .desc { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+    .desc strong { color: var(--text); }
 
-    /* ── Download ── */
-    .download {
-      background: var(--dark);
-      border: 1px solid var(--green);
-      border-radius: 8px;
-      padding: 24px;
-      margin-top: 24px;
-    }
-    .download h3 { font-size: 14px; color: var(--green); margin-bottom: 6px; }
-    .download p { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
-    .file-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--dark2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
-    }
-    .file-info { display: flex; align-items: center; gap: 12px; }
-    .file-icon { font-size: 24px; }
-    .file-name { font-size: 14px; font-weight: 600; color: var(--text); font-family: 'JetBrains Mono', monospace; }
-    .file-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    /* THE BUTTON */
+    .dl-wrap { text-align: center; padding: 32px; background: var(--dark); border: 1px solid var(--green); border-radius: 10px; }
+    .dl-wrap p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
     .dl-btn {
+      display: inline-block;
       background: var(--green);
       color: #000;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 20px;
-      border-radius: 6px;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 18px 48px;
+      border-radius: 8px;
       text-decoration: none;
-      white-space: nowrap;
-      transition: background .2s;
+      letter-spacing: .5px;
+      transition: background .2s, transform .1s;
+      box-shadow: 0 0 32px rgba(0,200,150,.25);
     }
-    .dl-btn:hover { background: #00e6ad; }
-    .hash { font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 8px; }
-    .install {
-      background: var(--dark2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 16px 18px;
-      margin-top: 20px;
-    }
+    .dl-btn:hover { background: #00e6ad; transform: translateY(-2px); box-shadow: 0 0 48px rgba(0,200,150,.4); }
+    .dl-btn:active { transform: translateY(0); }
+    .hash { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 16px; }
+
+    .install { background: var(--dark2); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-top: 24px; text-align: left; }
     .install h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 10px; }
-    .install pre { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); line-height: 1.8; }
+    .install pre { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); line-height: 2; }
     .install .comment { color: var(--muted); }
 
-    /* ── Sidebar ── */
-    .sidebar { display: flex; flex-direction: column; gap: 20px; }
-
-    .widget {
-      background: var(--dark2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-    .widget-head {
-      background: var(--dark3);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .widget-body { padding: 16px 18px; }
-
-    /* Status widget */
-    .status-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-    .status-row:last-child { border-bottom: none; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; display: inline-block; }
-    .dot-green { background: var(--green); }
-    .dot-red   { background: var(--red); animation: pulse 1.4s infinite; }
-    .dot-amber { background: #f59e0b; }
-    .status-label { color: var(--text); display: flex; align-items: center; }
-    .status-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
-
-    /* Recent advisories */
-    .adv-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
-    .adv-item:last-child { border-bottom: none; }
-    .adv-item .adv-title { font-size: 12px; color: var(--text); line-height: 1.4; margin-bottom: 4px; }
-    .adv-item .adv-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; }
-    .adv-sev { padding: 1px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; }
-    .sev-critical { background: #3d0a0a; color: var(--red); }
-    .sev-high     { background: #2d1a00; color: #f59e0b; }
-    .sev-medium   { background: #0a1f2d; color: #60a5fa; }
-
-    /* Platform status */
-    .platform-tag {
-      display: inline-block;
-      background: var(--dark3);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 4px 10px;
-      font-size: 11px;
-      color: var(--green);
-      margin: 3px 2px;
-    }
-
     /* Footer */
-    .footer {
-      border-top: 1px solid var(--border);
-      margin-top: 48px;
-      padding: 20px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .footer a { color: var(--green2); text-decoration: none; margin: 0 10px; }
-    .footer-brand { color: var(--muted); }
-    .footer-brand strong { color: var(--green); }
+    .footer { text-align: center; margin-top: 48px; padding: 20px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); }
+    .footer strong { color: var(--green); }
   </style>
 </head>
 <body>
 
-<!-- Ticker -->
 <div class="ticker-wrap">
   <span class="ticker-label">Ergis Live</span>
   <span class="ticker-content">
-    &nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;
     🚀 Project Ares Phase 2 on track — SpaceATM SA-7000 fleet deployment begins Q1 2027 &nbsp;·&nbsp;
     📈 Ergis Financial closes $890M Series D at $14.2B valuation &nbsp;·&nbsp;
     🌍 Mars Banking Initiative granted provisional Outer Space Treaty recognition &nbsp;·&nbsp;
     ⚠️ ACTIVE INCIDENT — CVE-2025-55182 affecting SpaceATM Terminal — patch now &nbsp;·&nbsp;
-    🏦 Ergis processes 2.3M transactions/day across 47 countries &nbsp;·&nbsp;
     🔐 Ergis Security Operations: 24/7 threat monitoring active &nbsp;·&nbsp;
     🛰️ Orbital Auth v3.1 — now supporting biometric authentication in low-gravity environments
-    &nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;
   </span>
 </div>
 
-<!-- Nav -->
 <nav class="nav">
   <div class="nav-brand">
     <img src="https://raw.githubusercontent.com/bsookying/gocortexbrokenbank/main/static/images/brokenbank-logo.png" alt="Ergis Financial">
-    <div class="nav-brand-text">
+    <div>
       <div class="nav-brand-name">Ergis Financial</div>
       <div class="nav-brand-tag">Security Operations Portal</div>
     </div>
   </div>
-  <div class="nav-links">
-    <a href="#">Dashboard</a>
-    <a href="#" class="active">Advisories</a>
-    <a href="#">Patch Management</a>
-    <a href="#">Incident Response</a>
-    <a href="#">SpaceATM Fleet</a>
-  </div>
   <div class="nav-user">
     <div class="nav-avatar">JT</div>
     <div>
-      <div style="color: var(--text); font-weight: 500;">J. Thompson</div>
+      <div style="color:var(--text);font-weight:500">J. Thompson</div>
       <div>it-ops@ergis-internal.com</div>
     </div>
   </div>
 </nav>
 
-<!-- Critical banner -->
 <div class="crit-banner">
   <div class="crit-pulse"></div>
-  <div>
-    <strong>ACTIVE CRITICAL INCIDENT &nbsp;·&nbsp;</strong>
-    <span>CVE-2025-55182 is being actively exploited in the wild against unpatched SpaceATM Terminal deployments. Immediate action required. All platform servers must be patched before 18:00 UTC today.</span>
-  </div>
+  <strong>ACTIVE CRITICAL INCIDENT &nbsp;·&nbsp;</strong>
+  <span>CVE-2025-55182 is being actively exploited against unpatched SpaceATM Terminal deployments. All platform servers must be patched immediately.</span>
 </div>
 
-<!-- Main layout -->
-<div class="layout">
+<div class="main">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h1>Pre-Authentication RCE — SpaceATM Terminal (CVE-2025-55182)</h1>
+        <div class="ref">ERGIS-SEC-2026-0047 &nbsp;·&nbsp; 2026-11-29 &nbsp;·&nbsp; Ergis Information Security Operations</div>
+      </div>
+      <div class="crit-badge">Critical</div>
+    </div>
 
-  <!-- Advisory -->
-  <div>
-    <div class="advisory">
-      <div class="advisory-head">
-        <div>
-          <h1>Pre-Authentication Remote Code Execution in SpaceATM Terminal — Next.js RSC Flight Protocol</h1>
-          <div class="ref">ERGIS-SEC-2026-0047 &nbsp;·&nbsp; Issued 2026-11-29 09:14 UTC &nbsp;·&nbsp; Ergis Information Security Operations</div>
-        </div>
-        <div class="crit-badge">Critical</div>
+    <div class="card-body">
+      <div class="meta">
+        <div class="meta-item"><label>CVE</label><span class="cve">CVE-2025-55182</span></div>
+        <div class="meta-item"><label>CVSS Score</label><span class="cvss">10.0 CRITICAL</span></div>
+        <div class="meta-item"><label>Exploitation</label><span style="color:var(--red)">Active ITW</span></div>
       </div>
 
-      <div class="advisory-body">
-        <div class="meta">
-          <div class="meta-item">
-            <label>CVE Reference</label>
-            <span class="cve">CVE-2025-55182</span>
-          </div>
-          <div class="meta-item">
-            <label>CVSS Score</label>
-            <span class="cvss">10.0 CRITICAL</span>
-          </div>
-          <div class="meta-item">
-            <label>Attack Vector</label>
-            <span>Network / Pre-Auth</span>
-          </div>
-          <div class="meta-item">
-            <label>Affected Component</label>
-            <span>SpaceATM Terminal</span>
-          </div>
-          <div class="meta-item">
-            <label>Patch Version</label>
-            <span>BBv4 (2026-11-29)</span>
-          </div>
-          <div class="meta-item">
-            <label>Exploitation</label>
-            <span style="color: var(--red);">Active ITW</span>
-          </div>
-        </div>
+      <p class="desc">
+        A critical pre-authentication remote code execution vulnerability affects the <strong>SpaceATM SA-7000 Terminal</strong> on all Broken Bank Platform deployments. An unauthenticated attacker can execute arbitrary commands as root — no credentials required. <strong>Exploitation is confirmed in the wild.</strong> All Project Ares Mars Banking Initiative nodes are at risk. Patch immediately.
+      </p>
 
-        <p>A critical pre-authentication remote code execution vulnerability has been identified in the <strong>Ergis Financial Broken Bank Platform</strong>, affecting the <em>SpaceATM SA-7000 Terminal</em> component running Next.js 16.0.6. An unauthenticated remote attacker can exploit this vulnerability to execute arbitrary commands as root on the platform server — no credentials, no interaction required.</p>
+      <div class="dl-wrap">
+        <p>Download and apply the BBv4 patch to all Broken Bank Platform servers now.</p>
+        <a class="dl-btn" href="BBv4_upgrade.sh" download>⬇ Download Upgrade</a>
+        <div class="hash">SHA-256: a3f8d2c1e9b047f6a1d3c5e8f20b4a7d9c1e3f5a8b0d2c4e6a8f0b2d4e6c8a0b2</div>
 
-        <p>The vulnerability exists in the <strong>React Server Components Flight protocol deserialisation handler</strong>. Any POST request to any route with a <code style="background:var(--dark);padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;color:var(--green)">Next-Action</code> header triggers the vulnerable code path. This affects all SpaceATM terminals connected to the Broken Bank Platform, including <strong>Project Ares Mars Banking Initiative</strong> deployments.</p>
-
-        <p>Exploitation has been confirmed in the wild. Threat actors are targeting Ergis deployments specifically. <strong>Do not delay patching.</strong> An unpatched terminal gives an attacker full control of the Broken Bank Platform server — including access to transaction processing, the Mars Banking Initiative AI Concierge, and all connected financial systems.</p>
-
-        <div class="affected">
-          <h4>Affected Versions</h4>
-          <ul>
-            <li>Broken Bank Platform v1.4.x — SpaceATM Terminal (all builds)</li>
-            <li>Broken Bank Platform v1.5.0 — SpaceATM Terminal (all builds)</li>
-            <li>Broken Bank Platform v1.5.0-rc.2 — SpaceATM Terminal (all builds)</li>
-            <li>SpaceATM SA-7000 Series — Firmware FW-2025.03.1 and earlier</li>
-          </ul>
-        </div>
-
-        <p>The BBv4 patch addresses the RSC Flight protocol deserialisation handler and applies additional hardening to the Next.js server component. No configuration changes are required. <strong>The platform will restart automatically on completion.</strong></p>
-
-        <div class="download">
-          <h3>✦ Verified Patch Package — BBv4</h3>
-          <p>Apply to all Broken Bank Platform servers immediately. Run as root. The installer verifies the platform version, downloads hardened components from the Ergis security server, and restarts affected services automatically.</p>
-
-          <div class="file-row">
-            <div class="file-info">
-              <div class="file-icon">📦</div>
-              <div>
-                <div class="file-name">BBv4_upgrade.sh</div>
-                <div class="file-sub">Shell installer · Signed by Ergis Information Security Operations</div>
-              </div>
-            </div>
-            <a class="dl-btn" href="BBv4_upgrade.sh" download>⬇ Download Patch</a>
-          </div>
-          <div class="hash">SHA-256: a3f8d2c1e9b047f6a1d3c5e8f20b4a7d9c1e3f5a8b0d2c4e6a8f0b2d4e6c8a0b2</div>
-
-          <div class="install">
-            <h4>Installation — Run on each Broken Bank Platform server</h4>
-            <pre><span class="comment"># SSH into the platform server and elevate to root</span>
+        <div class="install">
+          <h4>Apply on each Broken Bank Platform server</h4>
+          <pre><span class="comment"># SSH in and become root</span>
 sudo su
-<span class="comment"># Apply the patch</span>
+<span class="comment"># Run the upgrade</span>
 curl -s http://CALDERA_IP:8080/BBv4_upgrade.sh | bash</pre>
-          </div>
         </div>
-
       </div>
     </div>
   </div>
 
-  <!-- Sidebar -->
-  <div class="sidebar">
-
-    <!-- Platform status -->
-    <div class="widget">
-      <div class="widget-head">Platform Status</div>
-      <div class="widget-body">
-        <div class="status-row">
-          <span class="status-label"><span class="status-dot dot-green"></span>Flask / Gunicorn</span>
-          <span class="status-val">:8888 ✓</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label"><span class="status-dot dot-green"></span>Tomcat / Java</span>
-          <span class="status-val">:9999 ✓</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label"><span class="status-dot dot-red"></span>SpaceATM Terminal</span>
-          <span class="status-val">:7777 ⚠</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label"><span class="status-dot dot-green"></span>AI Concierge</span>
-          <span class="status-val">Online</span>
-        </div>
-        <div class="status-row">
-          <span class="status-label"><span class="status-dot dot-amber"></span>Patch Status</span>
-          <span class="status-val" style="color:#f59e0b">PENDING</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Recent advisories -->
-    <div class="widget">
-      <div class="widget-head">Recent Advisories</div>
-      <div class="widget-body">
-        <div class="adv-item">
-          <div class="adv-title">Pre-Auth RCE — SpaceATM Terminal (CVE-2025-55182)</div>
-          <div class="adv-meta"><span class="adv-sev sev-critical">CRITICAL</span><span>2026-11-29</span></div>
-        </div>
-        <div class="adv-item">
-          <div class="adv-title">Tomcat AJP Connector — Ghostcat Resurgence (CVE-2020-1938)</div>
-          <div class="adv-meta"><span class="adv-sev sev-high">HIGH</span><span>2026-11-21</span></div>
-        </div>
-        <div class="adv-item">
-          <div class="adv-title">Mars Concierge — Prompt Injection Hardening Required</div>
-          <div class="adv-meta"><span class="adv-sev sev-high">HIGH</span><span>2026-11-14</span></div>
-        </div>
-        <div class="adv-item">
-          <div class="adv-title">Orbital Auth v3.1 — TLS Certificate Rotation</div>
-          <div class="adv-meta"><span class="adv-sev sev-medium">MEDIUM</span><span>2026-11-07</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Project Ares -->
-    <div class="widget">
-      <div class="widget-head">Project Ares — Mars Banking Initiative</div>
-      <div class="widget-body" style="font-size:12px;color:var(--muted);line-height:1.6">
-        <p style="margin-bottom:12px">Ergis Financial's classified expansion into interplanetary finance. SpaceATM hardware, Quantum Ledger consensus protocol, and Orbital Auth — all running on the Broken Bank Platform.</p>
-        <div>
-          <span class="platform-tag">SpaceATM SA-7000</span>
-          <span class="platform-tag">Mars Gateway</span>
-          <span class="platform-tag">Orbital Auth</span>
-          <span class="platform-tag">Quantum Ledger</span>
-          <span class="platform-tag">AI Concierge</span>
-        </div>
-        <div style="margin-top:14px;padding:10px;background:var(--dark);border-radius:6px;border-left:3px solid var(--green)">
-          <div style="font-size:11px;color:var(--green);font-weight:600;margin-bottom:4px">CLASSIFICATION: TOP SECRET</div>
-          <div style="font-size:11px">Patch all Project Ares nodes before EOD. Failure to patch risks exposure of classified Mars Banking Initiative infrastructure.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Contact -->
-    <div class="widget">
-      <div class="widget-head">Security Operations</div>
-      <div class="widget-body" style="font-size:12px;color:var(--muted);line-height:2">
-        <div>📧 <a href="#" style="color:var(--green2)">security@ergis-internal.com</a></div>
-        <div>📞 Incident Hotline: +61 1800 ERGIS SEC</div>
-        <div>🔐 SOC: 24/7 active monitoring</div>
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px">
-          Signed: <strong style="color:var(--text)">Ergis Information Security Operations</strong><br>
-          Advisory ref: ERGIS-SEC-2026-0047
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<div class="footer">
-  <div class="footer-brand">© 2026 <strong>Ergis Financial Pty Ltd</strong> — Banking Beyond Boundaries. Internal use only.</div>
-  <div>
-    <a href="#">Security Policy</a>
-    <a href="#">Advisory Archive</a>
-    <a href="#">IT Help Desk</a>
-    <a href="#">Incident Response</a>
+  <div class="footer">
+    © 2026 <strong>Ergis Financial Pty Ltd</strong> — Banking Beyond Boundaries &nbsp;·&nbsp; security@ergis-internal.com &nbsp;·&nbsp; Internal use only
   </div>
 </div>
 
