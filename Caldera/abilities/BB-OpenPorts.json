@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "8f79f791-97f0-4346-96b3-d1400632ba70",
+    "tactic":  "discovery",
+    "technique_name":  "System Network Connections Discovery",
+    "technique_id":  "T1049",
+    "name":  "BB-OpenPorts",
+    "description":  "List all open ports and listening services (confirms 7777, 8888, 9999, AJP) [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "ss -tulnp",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

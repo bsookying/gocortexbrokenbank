@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "8071cf36-fb3a-4f2a-94db-b66628bfd491",
+    "tactic":  "discovery",
+    "technique_name":  "System Owner/User Discovery",
+    "technique_id":  "T1033",
+    "name":  "BB-WhoAmI",
+    "description":  "Identify current user and privileges on Broken Bank server [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "whoami \u0026\u0026 id",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

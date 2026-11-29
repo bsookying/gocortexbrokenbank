@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "ebfe478d-bde5-4554-b86c-e6ed4a353cf5",
+    "tactic":  "discovery",
+    "technique_name":  "Active Scanning",
+    "technique_id":  "T1595",
+    "name":  "BB-SpaceATMProbe",
+    "description":  "Fingerprint Next.js SpaceATM and confirm CVE-2025-55182 attack surface on port 7777 [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -sI http://localhost:7777/",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

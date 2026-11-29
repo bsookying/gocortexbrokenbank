@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "be6c0774-477d-486a-a798-245185866628",
+    "tactic":  "execution",
+    "technique_name":  "Exploit Public-Facing Application",
+    "technique_id":  "T1190",
+    "name":  "BB-React2Shell",
+    "description":  "CVE-2025-55182 pre-auth RCE via Next.js RSC Flight deserialization on SpaceATM ATM terminal (CVSS 10.0) [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "python3 $(find /app -name validate-react2shell.py 2\u003e/dev/null | head -1) 2\u003e/dev/null",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "execution"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

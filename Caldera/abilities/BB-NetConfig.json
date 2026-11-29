@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "11fb296c-20b3-40d2-99ec-4c93ec23ad50",
+    "tactic":  "discovery",
+    "technique_name":  "System Network Configuration Discovery",
+    "technique_id":  "T1016",
+    "name":  "BB-NetConfig",
+    "description":  "Identify host IP addresses, subnets, and routing table [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "ip addr \u0026\u0026 ip route",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

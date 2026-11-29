@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "725fe701-ca5d-49d0-b27e-cd155f31448a",
+    "tactic":  "discovery",
+    "technique_name":  "File and Directory Discovery",
+    "technique_id":  "T1083",
+    "name":  "BB-FSLayout",
+    "description":  "Map key application directories on Broken Bank server [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "ls -la /home /opt /tmp /var/log /root 2\u003e/dev/null",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

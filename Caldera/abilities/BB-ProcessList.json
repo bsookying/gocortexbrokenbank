@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "4746a94d-0034-4534-b980-e8ece2dfb060",
+    "tactic":  "discovery",
+    "technique_name":  "Process Discovery",
+    "technique_id":  "T1057",
+    "name":  "BB-ProcessList",
+    "description":  "Enumerate all running processes to identify Flask, Tomcat, Next.js services [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "ps aux",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

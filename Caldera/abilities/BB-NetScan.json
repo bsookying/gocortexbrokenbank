@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "0e52328b-dbea-48da-8ca5-278227804e92",
+    "tactic":  "discovery",
+    "technique_name":  "Network Service Scanning",
+    "technique_id":  "T1046",
+    "name":  "BB-NetScan",
+    "description":  "Ping sweep to discover other hosts on the 10.3.0.x segment [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "for i in $(seq 1 254); do (ping -c 1 -W 1 10.3.0.$i \u003e/dev/null 2\u003e\u00261 \u0026\u0026 echo \"10.3.0.$i is up\") \u0026 done; wait",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

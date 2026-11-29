@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "fd4a23df-3f3b-4a1c-84cf-7cfa1065823f",
+    "tactic":  "collection",
+    "technique_name":  "Data from Information Repositories",
+    "technique_id":  "T1213",
+    "name":  "BB-GitHunt",
+    "description":  "Locate .git directories containing embedded credentials in commit history [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "find / -name .git -type d 2\u003e/dev/null",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "collection"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

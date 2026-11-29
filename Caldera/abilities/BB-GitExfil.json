@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "9bbe5a15-17a8-4923-b299-8b47baaacac1",
+    "tactic":  "collection",
+    "technique_name":  "Data from Information Repositories",
+    "technique_id":  "T1213",
+    "name":  "BB-GitExfil",
+    "description":  "Exfiltrate credentials and Mars Banking Initiative source from exposed git repository history [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "find / -path \u0027*mars-banking-initiative*\u0027 -type d 2\u003e/dev/null | head -5",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "collection"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

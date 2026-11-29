@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "df56a54d-4f5c-40e7-ac8e-2d58bd6df49f",
+    "tactic":  "discovery",
+    "technique_name":  "Active Scanning",
+    "technique_id":  "T1595",
+    "name":  "BB-TomcatProbe",
+    "description":  "Fingerprint Tomcat 8.5.0 and confirm Manager UI is exposed with default creds [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -si http://localhost:9999/manager/ | head -20",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

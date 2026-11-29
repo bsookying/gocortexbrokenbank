@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "0c71ea63-2c49-4c24-a6c3-0cda85659fd4",
+    "tactic":  "discovery",
+    "technique_name":  "File and Directory Discovery",
+    "technique_id":  "T1083",
+    "name":  "BB-FileHunt",
+    "description":  "Search for .env, .conf, and secrets files across the filesystem [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "find / -name \u0027*.env\u0027 -o -name \u0027*.conf\u0027 -o -name \u0027secrets*\u0027 2\u003e/dev/null | head -50",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

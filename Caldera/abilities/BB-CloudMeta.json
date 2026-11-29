@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "9a820189-b23c-480e-8821-075d92d91ac4",
+    "tactic":  "discovery",
+    "technique_name":  "Cloud Service Discovery",
+    "technique_id":  "T1526",
+    "name":  "BB-CloudMeta",
+    "description":  "Probe cloud metadata service for instance role and IAM credentials [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -s --connect-timeout 3 http://169.254.169.254/latest/meta-data/ 2\u003e/dev/null",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

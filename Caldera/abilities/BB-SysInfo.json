@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "4637b2ef-cf1c-4c17-8633-db044151285c",
+    "tactic":  "discovery",
+    "technique_name":  "System Information Discovery",
+    "technique_id":  "T1082",
+    "name":  "BB-SysInfo",
+    "description":  "Gather OS version, kernel, and architecture details [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "hostname \u0026\u0026 uname -a \u0026\u0026 cat /etc/os-release",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "discovery"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}

