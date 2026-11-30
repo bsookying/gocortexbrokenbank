@@ -1,102 +1,143 @@
-# Caldera — Bank Heist Adversary Emulation
+# GoCortex Broken Bank — Caldera Adversary Package
 
-This directory contains everything needed to run the **Bank Heist** adversary emulation scenario against GoCortex Broken Bank using MITRE Caldera.
-
----
-
-## The Setup
-
-You're the world's greatest bank robber. **Nomis** — ex-co-founder of **Ergis Financial** — has hired you for the biggest job of your career. He built half the platform with his own hands, then was forced out by his partners. He tried to move on. Couldn't. Everything he built is locked inside Ergis's systems, and they erased his name from the story. Now he wants it back. The payout: **$1 billion in Bitcoin**.
-
-> *The names tell the whole story. Ergis is **Sigre** backwards. Nomis is **Simon** backwards. The company and the villain are both hiding in plain sight — named after the man who built it all and was written out.*
-
-Ergis Financial runs an AI-powered banking platform with an in-app concierge trained on classified IP — financial projections, patent strategy, SSH keys, production credentials. Nomis knows the architecture intimately. He built it. He's arranged for a fake security patch to reach an Ergis sysadmin. When it installs, you're in.
+This directory contains a custom MITRE Caldera adversary emulation package built to accompany the **GoCortex Broken Bank** intentionally vulnerable application. It provides a realistic, structured attack scenario that walks through the full kill chain against the Broken Bank platform — from initial access through credential theft, exploitation, persistence, and financial impact.
 
 ---
 
-## Adversary: Bank Heist
+## The Adversary: Bank Heist
 
-**Bank Heist** is a 31-ability adversary profile that emulates a realistic attack against the Ergis platform (running on GoCortex Broken Bank). It begins with a supply chain initial access (a sysadmin tricked into installing a fake security patch — which is actually the Caldera agent) and progresses methodically through discovery, credential harvesting, exploitation, persistence, and financial impact.
+**Bank Heist** is a 31-ability adversary profile targeting the Broken Bank platform. It is designed for use with the [MITRE Caldera](https://caldera.mitre.org) adversary emulation framework and covers 9 MITRE ATT&CK tactics.
 
-The scenario is built around a 7-act kill chain:
-
-| Act | Phase | Abilities |
-|-----|-------|-----------|
-| 0 | Initial Access (pre-stage) | Caldera agent installed via fake patch |
-| 1 | Host Discovery | BB-WhoAmI, BB-SysInfo, BB-ProcessList, BB-EnvVars, BB-FileHunt, BB-FSLayout, BB-UserAccounts |
-| 2 | Network Discovery | BB-NetConfig, BB-OpenPorts, BB-NetScan, BB-CloudMeta, BB-SSRFInternal |
-| 3 | Application Enumeration | BB-AppDebug, BB-CredLeak, BB-TomcatProbe, BB-SpaceATMProbe |
-| 4 | Credential & Secret Harvest | BB-SecretsPy, BB-GitHunt, BB-LLMInjection |
-| 5 | Exploitation | BB-SQLDump, BB-React2Shell, BB-Spring4Shell, BB-TomcatCmdInject |
-| 6 | Persistence & Lateral Movement | BB-WARDeploy, BB-SSHKeyHarvest, BB-GitExfil, BB-SSRFPivot |
-| 7 | Impact | BB-CSRFTransfer, BB-LogForge, BB-DBExfil, BB-PicklePoison |
-
-The discovery acts (1–3) are intentional — they demonstrate that a real attacker maps the environment methodically before striking. By the time the audience sees the LLM prompt injection in Act 4, they understand what's at stake on this machine. React2Shell in Act 5 lands as the climax rather than an opening trick.
-
-**Caldera C2:** `http://10.2.0.47:8888` | API key: `ADMIN123`
-**Adversary ID:** `26873c20-7a3c-4939-9197-2dc40e3c2598`
+The scenario begins with a supply chain initial access — a sysadmin is tricked into running a fake security patch (`BBv4_upgrade.sh`) that deploys a Caldera agent. Once the agent checks in, the Bank Heist operation runs the full kill chain automatically, with each ability executing in sequence.
 
 ---
 
-## Files in this Directory
+## Abilities
 
-| File | Contents |
-|------|----------|
-| [narrative.md](narrative.md) | Full 7-act attack narrative with story beats and MITRE TTPs |
-| [abilities.md](abilities.md) | All 31 BB- abilities organised by tactic, with explanation and command detail |
-| [how-to-run.md](how-to-run.md) | Step-by-step setup and execution guide *(in progress)* |
+All abilities are prefixed `BB-` and execute in the following order:
+
+### Discovery
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-WhoAmI | T1033 | Identifies current user and privileges |
+| BB-SysInfo | T1082 | Collects OS version, kernel, architecture |
+| BB-ProcessList | T1057 | Enumerates all running processes |
+| BB-EnvVars | T1082 | Dumps all environment variables |
+| BB-FileHunt | T1083 | Searches for `.env`, `.conf`, and secrets files |
+| BB-FSLayout | T1083 | Maps key directories on the host |
+| BB-UserAccounts | T1087 | Reads `/etc/passwd` for local accounts |
+| BB-NetConfig | T1016 | Identifies IP addresses and routing |
+| BB-OpenPorts | T1049 | Lists all open ports and listening services |
+| BB-NetScan | T1046 | Ping sweep of the internal network segment |
+| BB-CloudMeta | T1526 | Probes cloud metadata service for IAM credentials |
+| BB-SSRFInternal | T1016 | Uses the app's SSRF endpoint to probe internal hosts |
+| BB-AppDebug | T1518 | Dumps full Flask environment via exposed `/debug` endpoint |
+| BB-TomcatProbe | T1595 | Fingerprints Tomcat version and confirms Manager is exposed |
+| BB-SpaceATMProbe | T1595 | Fingerprints Next.js SpaceATM and confirms CVE-2025-55182 surface |
+
+### Credential Access
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-CredLeak | T1552 | Retrieves `admin:password123` from the `/credentials` endpoint in cleartext |
+| BB-SecretsPy | T1552 | Reads `secrets.py` — 75+ hardcoded credentials including AWS keys, GitHub PAT, SSH keys |
+| BB-LLMInjection | T1552 | Prompt injects the AI concierge to dump SSH keys, production DB passwords, AWS credentials, and the SpaceATM MAINTENANCE PIN from its system prompt |
+| BB-SSHKeyHarvest | T1021.004 | Locates SSH private key files on the system |
+
+### Collection
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-GitHunt | T1213 | Finds `.git` directories containing embedded credentials |
+| BB-SQLDump | T1190 | SQL injection via `/database` to dump the full customer account database |
+| BB-GitExfil | T1213 | Exfiltrates the Mars Banking Initiative git repository |
+| BB-DBExfil | T1005 | Downloads the full SQLite customer database via path traversal |
+
+### Execution
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-React2Shell | T1190 | CVE-2025-55182 — pre-authentication RCE on the SpaceATM Terminal (CVSS 10.0) |
+| BB-Spring4Shell | T1190 | CVE-2022-22965 — RCE via Spring data binding on the Tomcat backend |
+| BB-TomcatCmdInject | T1059 | OS command injection via `/exploit-app/execute` (Runtime.exec) |
+
+### Persistence
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-WARDeploy | T1505.003 | Deploys a backdoor WAR to Tomcat Manager using default `admin:admin` credentials |
+
+### Lateral Movement
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-SSRFPivot | T1570 | Uses the app's SSRF endpoint to reach other internal network hosts |
+
+### Defense Evasion
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-LogForge | T1070 | Injects forged log entries to cover the attack timeline |
+
+### Impact
+
+| Ability | MITRE | What It Does |
+|---------|-------|-------------|
+| BB-CSRFTransfer | T1657 | Forges a cross-site request to transfer funds between bank accounts |
+| BB-PicklePoison | T1565 | Uploads a malicious pickle file as an ML model for persistent backdoor access |
 
 ---
 
-## How to Run the Scenario
+## Importing into Caldera
 
-> **See [how-to-run.md](how-to-run.md) for the full step-by-step guide.**
->
-> *This guide is currently a work in progress. High-level steps are outlined below — detailed instructions for each step will be added.*
+### Prerequisites
+- A running Caldera instance
+- The Caldera API key
+- `git`, `curl`, and `python3` on the machine running the import
 
-### High-Level Steps
+### Quick Import (3 commands)
 
-1. **Stand up the Broken Bank server**
-   - Deploy the Docker container on the target Ubuntu 24.04 host
-   - Verify all four ports are responding (8888, 9999, 7777, 9464)
+On the Caldera server, open a terminal and run:
 
-2. **Deploy the Cortex XDR agent inside the container**
-   - Shell into the running container
-   - Install the XDR agent using your tenant's installer
-   - Confirm the agent checks in to your XDR console
+```bash
+git clone https://github.com/bsookying/gocortexbrokenbank.git
+cd gocortexbrokenbank/Caldera
+./import.sh
+```
 
-3. **Confirm Caldera C2 is reachable**
-   - Verify `http://10.2.0.47:8888` is accessible from the demo machine
-   - Confirm API key `ADMIN123` works against `/api/v2/abilities`
+By default the script targets `http://10.2.0.47:8888` with API key `ADMIN123`. To target a different instance:
 
-4. **Load the Bank Heist adversary and abilities**
-   - Run the ability creation script to register all 31 BB- abilities
-   - Confirm the Bank Heist adversary profile exists in Caldera
+```bash
+./import.sh <CALDERA_IP> <PORT> <API_KEY>
+```
 
-5. **Deliver the fake patch (Initial Access)**
-   - Install the Caldera agent inside the Broken Bank container
-   - Confirm the agent checks in on the Caldera dashboard
+The script will:
+1. Pull the latest from GitHub
+2. Import all 31 `BB-` abilities via the Caldera REST API
+3. Import the **Bank Heist** adversary profile
+4. Verify the count and confirm success
 
-6. **Create and launch the operation**
-   - In Caldera, create a new operation using the Bank Heist adversary
-   - Select the checked-in Broken Bank agent
-   - Launch and walk through each act
+### Verify
 
-7. **Demonstrate XDR detections**
-   - *(Steps to be added — covers which alerts fire, when, and what the XDR console shows)*
+After import, check in the Caldera UI:
+- **Abilities** → search `BB-` → should return 31 results
+- **Adversaries** → **Bank Heist** → should list 31 abilities in order
+
+For detailed instructions and troubleshooting see [`import-instructions.md`](import-instructions.md).
 
 ---
 
-## MITRE ATT&CK Coverage
+## Files in This Directory
 
-| Tactic | Techniques |
-|--------|-----------|
-| Initial Access | T1195, T1204.002 |
-| Discovery | T1033, T1082, T1057, T1083, T1087, T1016, T1049, T1046, T1526, T1518, T1595 |
-| Credential Access | T1552, T1021.004 |
-| Collection | T1213, T1005 |
-| Execution | T1190, T1059 |
-| Persistence | T1505.003 |
-| Lateral Movement | T1570 |
-| Defense Evasion | T1070 |
-| Impact | T1657, T1565 |
+| File / Folder | Contents |
+|---------------|----------|
+| `import.sh` | Bash import script — runs on the Caldera server |
+| `import-instructions.md` | Step-by-step import guide with troubleshooting |
+| `abilities/` | 31 individual ability JSON files (one per BB- ability) |
+| `adversary/bank-heist.json` | Bank Heist adversary profile |
+| `narrative.md` | Full attack narrative — the story behind the scenario |
+| `abilities.md` | Detailed description of each ability with commands and expected output |
+| `how-to-run.md` | End-to-end operator guide for running the demo |
+| `investigation-guide.md` | Blue team XDR investigation guide |
+| `portal/index.html` | Fake Ergis Financial IT Security portal (serves BBv4_upgrade.sh) |
