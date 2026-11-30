@@ -98,7 +98,7 @@ All abilities are prefixed `BB-` and execute in the following order:
 
 ### Quick Import (3 commands)
 
-On the Caldera server, open a terminal and run:
+On the Caldera server (`10.2.0.47`), open a terminal and run:
 
 ```bash
 git clone https://github.com/bsookying/gocortexbrokenbank.git
@@ -106,11 +106,7 @@ cd gocortexbrokenbank/Caldera
 ./import.sh
 ```
 
-By default the script targets `http://10.2.0.47:8888` with API key `ADMIN123`. To target a different instance:
-
-```bash
-./import.sh <CALDERA_IP> <PORT> <API_KEY>
-```
+The script targets `http://10.2.0.47:8888` with API key `ADMIN123` by default — no arguments needed for this sandbox.
 
 The script will:
 1. Pull the latest from GitHub

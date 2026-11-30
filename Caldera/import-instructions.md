@@ -38,18 +38,7 @@ chmod +x import.sh
 ./import.sh
 ```
 
-By default it targets `http://10.2.0.47:8888` with API key `ADMIN123`.
-
-**To target a different Caldera instance:**
-
-```bash
-./import.sh <CALDERA_IP> <PORT> <API_KEY>
-```
-
-Example:
-```bash
-./import.sh 192.168.1.50 8888 ADMIN123
-```
+This targets `http://10.2.0.47:8888` with API key `ADMIN123` — the fixed Caldera address for this sandbox. No arguments needed.
 
 ---
 
